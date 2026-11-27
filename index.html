@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabuleiro Master - Xadrez & Damas (IA & VS)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1 id="app-title">♟️ Xadrez Master</h1>
+      <div class="controls-bar">
+        <div class="control-group highlight-group">
+          <label for="game-type">Jogo:</label>
+          <select id="game-type">
+            <option value="chess" selected>♟️ Xadrez</option>
+            <option value="checkers">🔴 Damas</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="game-mode">Modo:</label>
+          <select id="game-mode">
+            <option value="ai">Contra IA</option>
+            <option value="vs">VS Local (2 Jogadores)</option>
+          </select>
+        </div>
+
+        <div class="control-group" id="difficulty-group">
+          <label for="ai-difficulty">Dificuldade:</label>
+          <select id="ai-difficulty">
+            <option value="1">Fácil</option>
+            <option value="2" selected>Médio</option>
+            <option value="3">Difícil</option>
+          </select>
+        </div>
+
+        <div class="control-group" id="player-color-group">
+          <label for="player-color">Jogar de:</label>
+          <select id="player-color">
+            <option value="w" selected>Brancas</option>
+            <option value="b">Pretas / Vermelhas</option>
+          </select>
+        </div>
+
+        <button id="btn-flip" class="btn btn-secondary" title="Girar Tabuleiro">🔄 Girar</button>
+        <button id="btn-undo" class="btn btn-secondary" title="Desfazer Lance">↩️ Desfazer</button>
+        <button id="btn-new-game" class="btn btn-primary">Novo Jogo</button>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <section class="board-section">
+        <div class="player-bar top-player" id="top-player-bar">
+          <div class="player-info">
+            <span class="player-badge" id="top-player-badge">Pretas</span>
+            <span class="player-name" id="top-player-name">IA (Médio)</span>
+          </div>
+          <div class="captured-pieces" id="top-captured"></div>
+        </div>
+
+        <div class="board-wrapper">
+          <div id="game-board" class="game-board"></div>
+        </div>
+
+        <div class="player-bar bottom-player" id="bottom-player-bar">
+          <div class="player-info">
+            <span class="player-badge" id="bottom-player-badge">Brancas</span>
+            <span class="player-name" id="bottom-player-name">Você</span>
+          </div>
+          <div class="captured-pieces" id="bottom-captured"></div>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="status-card" id="status-card">
+          <div class="turn-indicator">
+            <span class="turn-dot" id="turn-dot"></span>
+            <span id="status-text">Vez das Brancas</span>
+          </div>
+          <div id="sub-status" class="sub-status">Selecione uma peça para iniciar</div>
+        </div>
+
+        <div class="history-card">
+          <h3>Histórico de Lances</h3>
+          <div class="move-list" id="move-list"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Modal de Promoção de Peão (Xadrez) -->
+  <div id="promotion-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Escolha a peça para promoção:</h3>
+      <div class="promotion-options" id="promotion-options"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Fim de Jogo -->
+  <div id="gameover-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="gameover-title">Fim de Jogo</h2>
+      <p id="gameover-message">Xeque-mate!</p>
+      <button id="btn-modal-restart" class="btn btn-primary">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
